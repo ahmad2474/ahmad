@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CopyrightYear } from "./copyright-year";
 import { FreshHomeLink } from "./fresh-home-link";
 import { MobileNavigation } from "./mobile-navigation";
+import { JOURNAL_ARTICLES } from "@/lib/journal";
 
 const Arrow = () => <span className="arrow" aria-hidden="true">↗</span>;
 
@@ -12,7 +13,7 @@ export function InnerHeader() {
       <nav className="desktop-navigation" aria-label="Main navigation">
         <FreshHomeLink className="nav-link" href="/">Home</FreshHomeLink>
         <Link className="nav-link" href="/projects">Projects</Link>
-        <Link className="nav-link" href="/blog">Journal</Link>
+        {JOURNAL_ARTICLES.length > 0 && <Link className="nav-link" href="/blog">Journal</Link>}
         <FreshHomeLink className="nav-link" href="/#contact">Contact</FreshHomeLink>
       </nav>
       <MobileNavigation />

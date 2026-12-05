@@ -1,6 +1,6 @@
-export const SITE_URL = "https://ahmad-umber.vercel.app";
+export const SITE_URL = "https://ahmadhassanai.com";
 export const SITE_HOST = new URL(SITE_URL).hostname;
-export const SITE_NAME = "Agentic AI Developer";
+export const SITE_NAME = "Ahmad Hassan";
 
 /** Fail closed for local, preview and custom review environments. */
 export function isIndexableDeployment(environment = process.env.VERCEL_ENV) {
@@ -23,7 +23,8 @@ export const PROFILE_SCHEMA = {
     jobTitle: ["Agentic AI Developer", "DevOps Engineer"],
     description: "Agentic AI Developer and DevOps Engineer based in Lahore, Pakistan, building AI agents, RAG pipelines and cloud infrastructure.",
     homeLocation: { "@type": "Place", name: "Lahore, Pakistan" },
-    knowsAbout: ["Agentic AI", "Retrieval-augmented generation", "AWS", "DevOps", "Terraform"],
+    knowsAbout: ["Agentic AI", "Retrieval-augmented generation", "AWS", "DevOps", "Terraform", "SEO"],
+    worksFor: { "@type": "Organization", name: "LabHounds", url: "https://labhounds.com" },
     sameAs: ["https://github.com/ahmad2474", "https://linkedin.com/in/ahmadhassan102"],
   },
 } as const;

@@ -2,7 +2,7 @@
 
 Six compact sections: Hero → Ahmad.AI → DevOps/Infrastructure → Agentic AI → Projects → Contact/footer. The same portrait particles disperse and reform into every visual, with reversible scrolling and project-selection morphs. CloudOps is clearly in development; its scope/counts stay planned and unknown results are omitted.
 
-Live review: [ahmad-umber.vercel.app](https://ahmad-umber.vercel.app/).
+Live site: [ahmadhassanai.com](https://ahmadhassanai.com/).
 
 ## Run locally
 

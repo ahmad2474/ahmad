@@ -9,6 +9,7 @@ import { CopyrightYear } from "@/components/copyright-year";
 import { MobileNavigation } from "@/components/mobile-navigation";
 import { PageControls } from "@/components/page-controls";
 import { PROFILE_SCHEMA, WEBSITE_SCHEMA } from "@/lib/site-seo";
+import { JOURNAL_ARTICLES } from "@/lib/journal";
 import Link from "next/link";
 
 function Arrow() {
@@ -23,7 +24,7 @@ export default function Home() {
         <nav className="desktop-navigation" aria-label="Main navigation">
           <a className="nav-link" href="#ahmad-ai">Ahmad.AI</a>
           <Link className="nav-link" href="/projects">Work</Link>
-          <Link className="nav-link" href="/blog">Journal</Link>
+          {JOURNAL_ARTICLES.length > 0 && <Link className="nav-link" href="/blog">Journal</Link>}
           <a className="nav-link" href="#contact">Contact</a>
         </nav>
         <MobileNavigation />

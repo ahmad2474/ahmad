@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { FreshHomeLink } from "./fresh-home-link";
+import { JOURNAL_ARTICLES } from "@/lib/journal";
 
 export function MobileNavigation() {
   const menu = useRef<HTMLDetailsElement>(null);
@@ -35,7 +36,7 @@ export function MobileNavigation() {
       <nav id="mobile-navigation" aria-label="Main navigation">
         <FreshHomeLink className="nav-link" href="/#ahmad-ai" onClick={() => navigate("/#ahmad-ai")}>Ahmad.AI</FreshHomeLink>
         <Link className="nav-link" href="/projects" onClick={() => navigate("/projects")}>Work</Link>
-        <Link className="nav-link" href="/blog" onClick={() => navigate("/blog")}>Journal</Link>
+        {JOURNAL_ARTICLES.length > 0 && <Link className="nav-link" href="/blog" onClick={() => navigate("/blog")}>Journal</Link>}
         <FreshHomeLink className="nav-link" href="/#contact" onClick={() => navigate("/#contact")}>Contact</FreshHomeLink>
         <a className="nav-link" href="https://github.com/ahmad2474" onClick={() => navigate("https://github.com/ahmad2474")}>GitHub <span aria-hidden="true">↗</span></a>
       </nav>
