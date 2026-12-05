@@ -25,6 +25,14 @@ test("alternate hosts and the assistant API cannot be indexed", async ({ request
   expect(api.headers()["x-robots-tag"]).toBe("noindex, nofollow");
 });
 
+test("the former vercel.app host redirects to the canonical domain, except the verification file", async ({ request }) => {
+  const home = await request.get("/projects", { headers: { host: "ahmad-umber.vercel.app" }, maxRedirects: 0 });
+  expect(home.status()).toBe(308);
+  expect(home.headers()["location"]).toBe(`${SITE_URL}/projects`);
+  const verification = await request.get("/google9a20f096034427a6.html", { headers: { host: "ahmad-umber.vercel.app" }, maxRedirects: 0 });
+  expect(verification.status()).toBe(200);
+});
+
 test("robots permits public pages and sitemap contains canonical indexable routes", async ({ request }) => {
   const robots = await request.get("/robots.txt", { headers: { host: SITE_HOST } });
   expect(robots.status()).toBe(200);
