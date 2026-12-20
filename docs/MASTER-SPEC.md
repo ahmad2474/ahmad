@@ -1,5 +1,9 @@
 # Portfolio V2 — Master specification
 
+## December 20: LabHounds and AI Engineer update
+
+The portfolio now has seven sections: LabHounds (06) sits between Projects and Contact (07). Identity is AI Engineer × DevOps Engineer, founder of LabHounds. There are four project case studies. Full decision list: the December 20 section of `AGENTS.md`.
+
 Status: compact six-section portfolio approved and implemented for review. One original portrait particle system reforms into each narrative visual. Groq/Gemini Ahmad.AI structure is implemented. The user reports both keys added in Vercel; the approved local Gemini test returned the labeled provider-unavailable profile fallback. Working model generation remains unconfirmed. Live site: https://ahmadhassanai.com/.
 Date: 2026-09-17.
 Owner: Ahmad Hassan.

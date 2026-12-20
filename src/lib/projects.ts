@@ -1,12 +1,35 @@
+import type { ProjectKey } from "./portfolio-forms";
+
 const OPSPILOT_SOURCE = "https://github.com/ahmad2474/opspilot-ai/blob/b2157a713f33755d1bfdf14effcd1bc54d23ddf8";
 const INSIGHTLOOP_SOURCE = "https://github.com/ahmad2474/insightloop/blob/e41c45d6f5537da1946edfd2c6974451887ddf8d";
 const CLOUDOPS_SOURCE = "https://github.com/ahmad2474/cloudops-rag/blob/5447ad26a6f26915b5cfd508c72d735e7b41d20a";
 
-export const PROJECTS = [
+const LEADFLOW_REPO = "https://github.com/labhoundsai/n8n-templates";
+const LEADFLOW_SOURCE = `${LEADFLOW_REPO}/blob/eef30796b5354a6ab0af18ec4ac839c9e04f5c66`;
+
+export type PortfolioProject = {
+  slug: string; key: ProjectKey; name: string; number: string; category: string; status: string;
+  seoTitle: string; seoDescription: string;
+  headline: string; summary: string; stack: readonly string[]; delivery: string; evidence: readonly string[];
+  repository: string;
+  /** Published hands-on test of the same system, when one exists. */
+  writeup?: string;
+  visual: string; visualNote?: string; problemHeading: string; problem: string;
+  flow: readonly (readonly [title: string, copy: string])[];
+  decisionsHeading?: string;
+  architecture: readonly (readonly [title: string, copy: string])[];
+  evidenceHeading?: string;
+  sources: readonly (readonly [label: string, href: string])[];
+  boundary: string;
+};
+
+export const PROJECTS: readonly PortfolioProject[] = [
   {
     slug: "opspilot-ai",
     key: "opspilot",
     name: "OpsPilot AI",
+    seoTitle: "OpsPilot AI: AWS Cost Investigation Agent - Ahmad Hassan",
+    seoDescription: "OpsPilot AI is a read-only agent that finds idle AWS resources and waste. See how it uses the OpenAI Agents SDK, FastAPI and MCP, with source code.",
     number: "01",
     category: "AWS / AGENTIC OPERATIONS",
     status: "SOURCE AVAILABLE",
@@ -45,6 +68,8 @@ export const PROJECTS = [
     slug: "insightloop",
     key: "insightloop",
     name: "InsightLoop",
+    seoTitle: "InsightLoop: AI Data Analyst for BigQuery - Ahmad Hassan",
+    seoDescription: "InsightLoop turns plain questions into read-only BigQuery SQL, retries failed queries and shows each step. Built with Next.js, Gemini and Groq.",
     number: "02",
     category: "DATA / AGENTIC ANALYTICS",
     status: "SOURCE AVAILABLE",
@@ -83,6 +108,8 @@ export const PROJECTS = [
     slug: "cloudops-knowledge-assistant",
     key: "cloudops",
     name: "CloudOps Knowledge Assistant",
+    seoTitle: "CloudOps: RAG Assistant for DevOps - Ahmad Hassan",
+    seoDescription: "CloudOps is a RAG assistant, still in development, that answers cloud and DevOps questions with citations, hybrid search and role-based access.",
     number: "03",
     category: "CONTEXT / OPERATIONS INTELLIGENCE",
     status: "IN DEVELOPMENT",
@@ -118,9 +145,51 @@ export const PROJECTS = [
     ],
     boundary: "Code and local test paths are present, but real Bedrock and OpenSearch evaluation, Terraform apply, AWS spend and load-test results are pending. No retrieval score, faithfulness, latency, security pass rate or production deployment is claimed.",
   },
-] as const;
-
-export type PortfolioProject = (typeof PROJECTS)[number];
+  {
+    slug: "n8n-lead-routing",
+    key: "leadflow",
+    name: "n8n Lead Workflow",
+    seoTitle: "n8n Lead Workflow: HubSpot & Slack - Ahmad Hassan",
+    seoDescription: "An n8n workflow that checks website form leads, saves them in HubSpot and alerts Slack. See the tests, the failures found and how each was fixed.",
+    number: "04",
+    category: "AUTOMATION / N8N",
+    status: "BUILT AND TESTED FOR LABHOUNDS",
+    headline: "Valid leads saved. The team told.",
+    summary: "A self-hosted n8n workflow that checks each website form lead, saves the contact and the enquiry in HubSpot, then posts it to Slack. The template is free and the test results are published.",
+    stack: ["n8n", "Docker", "HubSpot", "Slack", "JavaScript"],
+    delivery: "Tested on self-hosted n8n 3.4.4 in Docker, December 8, 2026. Not yet run behind a live public form.",
+    evidence: ["10 of 10 valid test leads reached HubSpot and Slack, in 3.60 seconds on average", "4 of 4 invalid leads were rejected with a clear error list", "The same email sent twice made one contact with two notes, not a duplicate"],
+    repository: `${LEADFLOW_REPO}/tree/main/form-lead-hubspot-slack`,
+    writeup: "https://labhounds.com/n8n-form-to-hubspot-slack/",
+    visual: "CHECK / SAVE / NOTIFY",
+    visualNote: "SIMPLIFIED WORKFLOW DIAGRAM.",
+    problemHeading: "Anyone can type into a form.",
+    problem: "A small business wants every website enquiry saved and seen quickly. My first working version did that. It also let text typed into the form ping a whole Slack channel and post a disguised link, so moving the data was only half the job.",
+    flow: [
+      ["Receive", "The website form posts a name, email and message to an n8n webhook."],
+      ["Check", "A code step trims and validates the fields and escapes the text. Invalid leads get an HTTP 400 reply with a list of errors, and anything that fills the hidden spam field is dropped."],
+      ["Save the contact", "HubSpot creates the contact, or updates it when the email already exists."],
+      ["Keep the enquiry", "Each message is added to the contact as its own note, so a repeat enquiry never overwrites the last one."],
+      ["Notify", "Slack gets the lead as plain text, then the form gets its reply. If a run fails, a second workflow posts an alert naming the step."],
+    ],
+    decisionsHeading: "What failed, and the fix.",
+    architecture: [
+      ["Form text reached Slack raw", "A test message pinged the whole channel and posted a disguised link. Form text is now escaped, and the same message arrives as plain text."],
+      ["The contact ID was missing", "The first real run said OK without a contact ID, because HubSpot returns it under a different name. The workflow now reads the right field."],
+      ["A failed step could go unseen", "I broke the Slack step on purpose. The form got an error, an alert named the step, and the lead was already saved in HubSpot."],
+    ],
+    evidenceHeading: "What the tests show.",
+    sources: [
+      ["Template overview and setup", `${LEADFLOW_SOURCE}/form-lead-hubspot-slack/README.md`],
+      ["Main workflow", `${LEADFLOW_SOURCE}/form-lead-hubspot-slack/workflow.json`],
+      ["Failure alert workflow", `${LEADFLOW_SOURCE}/form-lead-hubspot-slack/error-alert.json`],
+      ["Slack app manifest", `${LEADFLOW_SOURCE}/form-lead-hubspot-slack/slack-app-manifest.json`],
+      ["Picture of a real run", `${LEADFLOW_SOURCE}/form-lead-hubspot-slack/workflow-run.png`],
+      ["All LabHounds templates", `${LEADFLOW_SOURCE}/README.md`],
+    ],
+    boundary: "All leads were made up and sent from a terminal to n8n running on my own computer. I have not tested a live public form, heavy traffic, rate limits or a real HubSpot or Slack outage. The failure alert uses Slack, so it cannot arrive while Slack is down.",
+  },
+];
 
 export function getProject(slug: string) {
   return PROJECTS.find(project => project.slug === slug);

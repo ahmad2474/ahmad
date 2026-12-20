@@ -58,7 +58,22 @@ export function createInfrastructureDestinations(count: number) {
   return points;
 }
 
-export type ProjectKey = "opspilot" | "insightloop" | "cloudops";
+export const PROJECT_KEYS = ["opspilot", "insightloop", "cloudops", "leadflow"] as const;
+export type ProjectKey = (typeof PROJECT_KEYS)[number];
+export const isProjectKey = (value: unknown): value is ProjectKey => PROJECT_KEYS.includes(value as ProjectKey);
+
+/** n8n lead workflow: form → check → CRM → Slack, with rejected leads leaving the check. */
+export const LEAD_GATE_RADIUS = .125;
+export const LEAD_GATE = { x: .44, y: .33 } as const;
+export const LEAD_NODES = [
+  { name: "form", x: .13, y: .33, r: .075 },
+  { name: "crm", x: .83, y: .33, r: .075 },
+  { name: "slack", x: .83, y: .76, r: .075 },
+  { name: "rejected", x: .44, y: .76, r: .04 },
+] as const;
+export const LEAD_ROUTES = [
+  [.205, .33, .315, .33], [.565, .33, .755, .33], [.83, .405, .83, .685], [.44, .455, .44, .72],
+] as const;
 export const OPSPILOT_NODES = Array.from({ length: 6 }, (_, i) => {
   const angle = i * Math.PI / 3 - Math.PI / 2;
   return { x: .5 + Math.cos(angle) * .31, y: .5 + Math.sin(angle) * .31 };
@@ -82,6 +97,28 @@ export function createProjectDestinations(key: ProjectKey, count: number) {
       } else {
         const node = OPSPILOT_NODES[Math.floor(random() * OPSPILOT_NODES.length)], t = random();
         x = .5 + (node.x - .5) * t; y = .5 + (node.y - .5) * t; z = (random() - .5) * .01;
+      }
+      points.set([x - .5, .5 - y, z], i * 3);
+    }
+    return points;
+  }
+  if (key === "leadflow") {
+    const points = new Float32Array(count * 3), random = seeded(418);
+    for (let i = 0; i < count; i++) {
+      const kind = random(), a = random() * Math.PI * 2;
+      let x: number, y: number, z: number;
+      if (kind < .34) {
+        const side = Math.floor(random() * 4), t = random(), scale = random() < .6 ? 1 : .6;
+        const corner = (n: number) => [Math.sin(n * Math.PI / 2), -Math.cos(n * Math.PI / 2)];
+        const [x1, y1] = corner(side), [x2, y2] = corner(side + 1), r = LEAD_GATE_RADIUS * scale;
+        x = LEAD_GATE.x + (x1 + (x2 - x1) * t) * r; y = LEAD_GATE.y + (y1 + (y2 - y1) * t) * r; z = (1 - scale) * .12 + (random() - .5) * .02;
+      } else if (kind < .78) {
+        const pick = random(), node = LEAD_NODES[pick < .3 ? 0 : pick < .6 ? 1 : pick < .9 ? 2 : 3], elevation = random() * 2 - 1;
+        const r = node.r * Math.sqrt(1 - elevation ** 2);
+        x = node.x + Math.cos(a) * r; y = node.y + Math.sin(a) * r; z = elevation * node.r;
+      } else {
+        const [x1, y1, x2, y2] = LEAD_ROUTES[Math.floor(random() * LEAD_ROUTES.length)], t = random();
+        x = x1 + (x2 - x1) * t + (random() - .5) * .008; y = y1 + (y2 - y1) * t + (random() - .5) * .008; z = Math.sin(t * Math.PI) * .03;
       }
       points.set([x - .5, .5 - y, z], i * 3);
     }

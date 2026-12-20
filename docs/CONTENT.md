@@ -1,5 +1,9 @@
 # Portfolio V2 — Content and asset register
 
+## December 20: LabHounds copy and assets
+
+Hero lists three roles, one per line: Founder, LabHounds; AI Engineer; DevOps Engineer. Section 06 copy was approved by the user; its three test results come from the linked labhounds.com articles. New assets: `public/brand/labhounds-wordmark-white.svg` (the official LabHounds wordmark) and `public/og/ahmad-hassan-v1.png` (share image, rendered from the existing portrait capture, with no generated face). The assistant now says LabHounds has been live since December 14, 2026.
+
 September 22 source correction: CloudOps's public repository now contains implementation and a committed manifest. The manifest totals **222 documents**, comprising **107 public** and **115 synthetic internal** documents, rather than 222 public plus 115 internal. Seventy incident files and a 315-question, 10-category dataset are present. Live provider scores and AWS deployment remain pending. This supersedes historical planned-only descriptions below; see `PROJECTS.md`.
 
 ## Latest compact content

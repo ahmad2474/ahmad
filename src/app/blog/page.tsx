@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { InnerShell } from "@/components/inner-shell";
 import { JOURNAL_ARTICLES } from "@/lib/journal";
+import { pageMetadata } from "@/lib/site-seo";
 
 export const metadata: Metadata = {
-  title: "Agentic AI Engineering Journal | Ahmad Hassan",
-  description: "Original engineering notes and analysis from Ahmad Hassan on agentic AI, RAG, evaluation and cloud infrastructure.",
-  alternates: { canonical: "/blog" },
+  ...pageMetadata({
+    title: "Agentic AI Engineering Journal | Ahmad Hassan",
+    description: "Original engineering notes and analysis from Ahmad Hassan on agentic AI, RAG, evaluation and cloud infrastructure.",
+    path: "/blog",
+  }),
   robots: JOURNAL_ARTICLES.length ? undefined : { index: false, follow: true },
 };
 

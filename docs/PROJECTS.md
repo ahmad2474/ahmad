@@ -1,5 +1,11 @@
 # Portfolio V2 — Project evidence register
 
+## December 20: n8n lead workflow
+
+Fourth case study, `/projects/n8n-lead-routing`. Sources: the published test at labhounds.com/n8n-form-to-hubspot-slack/ and the public template at labhoundsai/n8n-templates, pinned to `eef3079`. Tested December 8, 2026 on self-hosted n8n 3.4.4: 10 of 10 valid made-up leads accepted (3.60 s average), 4 of 4 invalid rejected, the same email twice gave one contact and two notes. Not tested: a live public form, heavy traffic, rate limits, a real provider outage.
+
+InsightLoop demo, checked December 20: the page loads, but a question failed because the `retail.order_items` table was not found. It stays unlinked.
+
 Status: supplied CV and selected public repository documentation/source inspected. Independent live operation and measured outcomes remain unverified.
 
 ## September 22 repository audit, current source of truth

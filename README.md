@@ -25,7 +25,7 @@ npm run build
 npm run test:e2e
 ```
 
-The browser suite uses the production build and starts/stops its own server on port 3001. Run `npm run build` first. On a machine without Playwright Chromium, run `npx playwright install chromium` once. For a manual production preview: `npm run build` then `npm run start`.
+Run it without model keys (`GROQ_API_KEY= GEMINI_API_KEY= npm run test:e2e`), because it expects profile-reference answers. The browser suite uses the production build and starts/stops its own server on port 3001. Run `npm run build` first. On a machine without Playwright Chromium, run `npx playwright install chromium` once. For a manual production preview: `npm run build` then `npm run start`.
 
 ## Structure
 

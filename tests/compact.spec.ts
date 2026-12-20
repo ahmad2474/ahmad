@@ -3,7 +3,7 @@ import { profileAnswer } from "../src/lib/portfolio-knowledge";
 import { createAgentDestinations, createInfrastructureDestinations, createProjectDestinations } from "../src/lib/portfolio-forms";
 
 test("new forms preserve deterministic finite geometry at all quality budgets", () => {
-  for (const form of [createAgentDestinations, createInfrastructureDestinations, (count: number) => createProjectDestinations("insightloop", count), (count: number) => createProjectDestinations("cloudops", count)]) {
+  for (const form of [createAgentDestinations, createInfrastructureDestinations, (count: number) => createProjectDestinations("insightloop", count), (count: number) => createProjectDestinations("cloudops", count), (count: number) => createProjectDestinations("leadflow", count)]) {
     const points = form(3022);
     expect(points).toEqual(form(3022));
     expect([...points].every(Number.isFinite)).toBe(true);
@@ -17,13 +17,13 @@ test("new forms preserve deterministic finite geometry at all quality budgets", 
   expect(profileAnswer("Write a poem about cats").answer).toContain("Ahmad’s AI assistant");
 });
 
-test("six sections follow the shorter reading order, with opposed desktop compositions", async ({ page }) => {
+test("seven sections follow the approved reading order, with opposed desktop compositions", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 960 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  expect(await page.locator("main > section").evaluateAll(elements => elements.map(el => el.id || "hero"))).toEqual(["hero", "ahmad-ai", "infrastructure", "agentic-ai", "projects", "contact"]);
-  expect(await page.locator("main").evaluate(el => el.getBoundingClientRect().height)).toBeLessThan(5000);
-  for (const [left, right] of [[".assistant-identity", ".profile-chat"], [".infrastructure-section .section-copy", ".infrastructure-field"], [".chapter-heading", ".agentic-network"], [".project-field", ".project-content"]]) {
+  expect(await page.locator("main > section").evaluateAll(elements => elements.map(el => el.id || "hero"))).toEqual(["hero", "ahmad-ai", "infrastructure", "agentic-ai", "projects", "labhounds", "contact"]);
+  expect(await page.locator("main").evaluate(el => el.getBoundingClientRect().height)).toBeLessThan(5700);
+  for (const [left, right] of [[".assistant-identity", ".profile-chat"], [".infrastructure-section .section-copy", ".infrastructure-field"], [".chapter-heading", ".agentic-network"], [".project-field", ".project-content"], [".labhounds-section .section-copy", ".lab-record"]]) {
     const a = await page.locator(left).boundingBox(), b = await page.locator(right).boundingBox();
     expect(b!.x).toBeGreaterThanOrEqual(a!.x + a!.width);
   }
@@ -55,6 +55,9 @@ test("one portrait point cloud reforms through every section, reverses, and proj
   await expect(page.getByRole("tabpanel")).toContainText("IN DEVELOPMENT");
   await expect(stage).toHaveAttribute("data-project-key", "cloudops");
   await expect.poll(async () => Number(await stage.getAttribute("data-project-mix"))).toBeGreaterThan(.99);
+  await page.getByRole("tab", { name: /n8n Lead/ }).click();
+  await expect(stage).toHaveAttribute("data-project-key", "leadflow");
+  await expect.poll(async () => Number(await stage.getAttribute("data-project-mix"))).toBeGreaterThan(.99);
   const contactTop = await page.locator("#contact").evaluate(el => el.getBoundingClientRect().top + scrollY);
   await page.evaluate(top => scrollTo({ top, behavior: "instant" }), contactTop);
   await expect.poll(async () => Number(await stage.getAttribute("data-contact"))).toBeGreaterThan(.99);
@@ -73,6 +76,12 @@ test("project keyboard selection, source links and fallback visuals work without
   await expect(page.getByRole("tabpanel")).toContainText("BigQuery");
   await expect(page.getByRole("link", { name: "REPOSITORY" })).toHaveAttribute("href", "https://github.com/ahmad2474/insightloop");
   await page.keyboard.press("End");
+  await expect(page.getByRole("tab", { name: /n8n Lead/ })).toBeFocused();
+  await expect(page.getByRole("tabpanel")).toContainText("10 of 10 valid test leads");
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("tab", { name: /OpsPilot/ })).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("ArrowUp");
   await expect(page.getByRole("tabpanel")).toContainText("IN DEVELOPMENT");
   await expect(page.getByRole("tabpanel")).toContainText("measured scores are pending");
   await expect(page.getByRole("link", { name: "REPOSITORY" })).toHaveAttribute("href", "https://github.com/ahmad2474/cloudops-rag");
@@ -138,4 +147,18 @@ test("chat and project controls stay within the viewport at 320px with 200 perce
   expect(await page.locator(".chat-prompts button").evaluateAll(buttons => buttons.every(button => button.getBoundingClientRect().right <= button.parentElement!.getBoundingClientRect().right + 1))).toBe(true);
   const field = await page.locator("#ahmad-question").boundingBox(), send = await page.getByRole("button", { name: "Send question" }).boundingBox();
   expect(send!.y).toBeGreaterThanOrEqual(field!.y + field!.height);
+});
+
+test("LabHounds is linked from the hero and its section, with three published tests", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".hero-founder a")).toHaveAttribute("href", "https://labhounds.com");
+  const section = page.locator("#labhounds");
+  await expect(section.locator(".lab-tests a")).toHaveCount(3);
+  for (const link of await section.getByRole("link").all()) {
+    expect(await link.getAttribute("href")).toMatch(/^https:\/\/(labhounds\.com|github\.com\/labhoundsai)(\/|$)/);
+    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
+  await expect(section.getByRole("img", { name: "LabHounds" })).toBeVisible();
+  await expect(page.locator(".contact-section .section-index")).toContainText("07 /");
 });

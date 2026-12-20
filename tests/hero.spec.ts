@@ -47,6 +47,8 @@ test("keyboard skip link and primary action retain visible focus", async ({ page
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(page.locator(".hero-founder a")).toBeFocused();
+  await page.keyboard.press("Tab");
   const cta = page.getByRole("link", { name: /Chat on WhatsApp/ });
   await expect(cta).toBeFocused();
   await expect(cta).toHaveCSS("outline-style", "solid");

@@ -88,3 +88,16 @@ for (const width of [1440, 390]) {
     await expect(page.locator(".chat-prompts button")).toHaveCount(3);
   });
 }
+
+test("LabHounds and the n8n workflow are in scope without opening general questions", () => {
+  for (const question of ["What is LabHounds?", "Tell me about LabHounds", "Who founded LabHounds?", "What is Lab Hounds?"]) {
+    const { answer } = profileAnswer(question);
+    expect(answer).toContain("hands-on testing lab");
+    expect(answer).not.toContain("pre-launch");
+  }
+  expect(profileAnswer("What is the n8n lead workflow?").answer).toContain("10 of 10");
+  expect(profileAnswer("List Ahmad's projects").answer).toContain("n8n lead workflow");
+  expect(profileAnswer("Who is he?").answer).toContain("founder of LabHounds");
+  expect(profileAnswer("Does he do freelance SEO?").answer).toContain("freelance SEO consultant");
+  for (const question of ["What is n8n?", "What is SEO?", "How do I install n8n?"]) expect(profileAnswer(question).answer).toBe(OFF_TOPIC);
+});

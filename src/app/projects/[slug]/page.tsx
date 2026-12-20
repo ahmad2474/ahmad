@@ -4,17 +4,14 @@ import { notFound } from "next/navigation";
 import { InnerShell } from "@/components/inner-shell";
 import { ProjectGlyph } from "@/components/project-glyph";
 import { PROJECTS, getProject } from "@/lib/projects";
+import { pageMetadata } from "@/lib/site-seo";
 
 export function generateStaticParams() { return PROJECTS.map(project => ({ slug: project.slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
-  return {
-    title: `${project.name} Case Study | Ahmad Hassan`,
-    description: project.summary,
-    alternates: { canonical: `/projects/${project.slug}` },
-  };
+  return pageMetadata({ title: project.seoTitle, description: project.seoDescription, path: `/projects/${project.slug}` });
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -44,8 +41,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div className="case-narrative">
             <section><p className="eyebrow">01 / THE PROBLEM</p><h2>{project.problemHeading}</h2><p>{project.problem}</p></section>
             <section><p className="eyebrow">02 / ARCHITECTURE</p><h2>How the system moves.</h2><ol className="case-flow">{project.flow.map(([title, copy], index) => <li key={title}><span className="case-flow-index">0{index + 1}</span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol></section>
-            <section><p className="eyebrow">03 / ENGINEERING DECISIONS</p><h2>Why these boundaries matter.</h2><div className="architecture-grid">{project.architecture.map(([title, copy], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
-            <section><p className="eyebrow">04 / SOURCE EVIDENCE</p><h2>What the repository shows.</h2><ul className="case-evidence">{project.evidence.map(item => <li key={item}>{item}</li>)}</ul><p className="case-source-intro">Selected files from the public repository, pinned to the revision reviewed for this case study.</p><ul className="case-source-list">{project.sources.map(([label, href]) => <li key={href}><a href={href} target="_blank" rel="noopener noreferrer"><span>{label}</span><span aria-hidden="true">↗</span></a></li>)}</ul>{project.repository && <a className="section-evidence" href={project.repository} target="_blank" rel="noopener noreferrer">EXPLORE THE REPOSITORY <span aria-hidden="true">↗</span></a>}</section>
+            <section><p className="eyebrow">03 / ENGINEERING DECISIONS</p><h2>{project.decisionsHeading ?? "Why these boundaries matter."}</h2><div className="architecture-grid">{project.architecture.map(([title, copy], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
+            <section><p className="eyebrow">04 / SOURCE EVIDENCE</p><h2>{project.evidenceHeading ?? "What the repository shows."}</h2><ul className="case-evidence">{project.evidence.map(item => <li key={item}>{item}</li>)}</ul><p className="case-source-intro">Selected files from the public repository, pinned to the revision reviewed for this case study.</p><ul className="case-source-list">{project.sources.map(([label, href]) => <li key={href}><a href={href} target="_blank" rel="noopener noreferrer"><span>{label}</span><span aria-hidden="true">↗</span></a></li>)}</ul><div className="project-actions">{project.writeup && <a className="section-evidence" href={project.writeup} target="_blank" rel="noopener noreferrer">READ THE FULL TEST ON LABHOUNDS <span aria-hidden="true">↗</span></a>}<a className="section-evidence" href={project.repository} target="_blank" rel="noopener noreferrer">EXPLORE THE REPOSITORY <span aria-hidden="true">↗</span></a></div></section>
             <section className="case-boundary"><p className="eyebrow">HONEST BOUNDARY</p><p>{project.boundary}</p></section>
           </div>
         </div>

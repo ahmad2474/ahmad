@@ -44,8 +44,8 @@ test("robots permits public pages and sitemap contains canonical indexable route
   const sitemap = await request.get("/sitemap.xml", { headers: { host: SITE_HOST } });
   expect(sitemap.status()).toBe(200);
   const xml = await sitemap.text();
-  expect(xml.match(/<loc>/g)?.length ?? 0).toBe(production ? 5 : 0);
-  if (production) for (const path of ["/", "/projects", "/projects/opspilot-ai", "/projects/insightloop", "/projects/cloudops-knowledge-assistant"]) expect(xml).toContain(`<loc>${SITE_URL}${path}</loc>`);
+  expect(xml.match(/<loc>/g)?.length ?? 0).toBe(production ? 6 : 0);
+  if (production) for (const path of ["/", "/projects", "/projects/opspilot-ai", "/projects/insightloop", "/projects/cloudops-knowledge-assistant", "/projects/n8n-lead-routing"]) expect(xml).toContain(`<loc>${SITE_URL}${path}</loc>`);
   expect(xml).not.toContain(`<loc>${SITE_URL}/blog</loc>`);
   expect(xml).not.toMatch(/#identity|#projects|\/api\//);
 });
@@ -53,7 +53,7 @@ test("robots permits public pages and sitemap contains canonical indexable route
 test("public profile and every project are represented in server-rendered HTML", async ({ request }) => {
   const response = await request.get("/", { headers: { host: SITE_HOST, "user-agent": "Googlebot" } });
   const html = await response.text();
-  expect(html).toContain("<title>Ahmad Hassan | Agentic AI Developer in Lahore</title>");
+  expect(html).toContain("<title>Ahmad Hassan - AI Engineer for Agents, n8n &amp; Cloud</title>");
   expect(html).toContain(`<meta property="og:site_name" content="${SITE_NAME}"`);
   expect(html).toContain('class="hero-location">Based in Lahore, Pakistan.</p>');
   const websiteScript = html.match(/<script id="ahmad-website" type="application\/ld\+json">([\s\S]*?)<\/script>/);
@@ -66,16 +66,17 @@ test("public profile and every project are represented in server-rendered HTML",
   expect(profile["@type"]).toBe("ProfilePage");
   expect(profile.mainEntity["@type"]).toBe("Person");
   expect(profile.mainEntity.name).toBe("Ahmad Hassan");
-  expect(profile.mainEntity.sameAs).toEqual(["https://github.com/ahmad2474", "https://linkedin.com/in/ahmadhassan102"]);
-  expect(profile.mainEntity).not.toHaveProperty("worksFor");
-  for (const key of ["opspilot", "insightloop", "cloudops"]) expect(html).toContain(`id="project-panel-${key}"`);
+  expect(profile.mainEntity.sameAs).toEqual(["https://github.com/ahmad2474", "https://linkedin.com/in/ahmadhassan102", "https://labhounds.com/author/ahmad-hassan/", "https://about.me/ahmadhassanai"]);
+  expect(profile.mainEntity.jobTitle).toEqual(["AI Engineer", "DevOps Engineer"]);
+  expect(profile.mainEntity.worksFor).toMatchObject({ "@type": "Organization", name: "LabHounds", founder: { "@id": profile.mainEntity["@id"] } });
+  for (const key of ["opspilot", "insightloop", "cloudops", "leadflow"]) expect(html).toContain(`id="project-panel-${key}"`);
   expect(html).toContain("A Next.js data agent explores a synthetic retail warehouse");
   expect(html).toContain("An in-development RAG system for on-call cloud and DevOps questions");
 });
 
 test("visible portfolio copy uses no em dashes", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const path of ["/", "/projects", "/projects/opspilot-ai", "/blog"]) {
+  for (const path of ["/", "/projects", "/projects/opspilot-ai", "/projects/n8n-lead-routing", "/blog"]) {
     await page.goto(path);
     expect(await page.locator("body").innerText()).not.toContain("—");
   }
@@ -89,8 +90,8 @@ for (const width of [1440, 390]) {
     await expect(page.locator(".hero-location")).toBeVisible();
     await expect(page.getByRole("tab", { name: /OpsPilot/ })).toHaveAttribute("aria-controls", "project-panel-opspilot");
     await expect(page.getByRole("tabpanel")).toHaveCount(1);
-    await expect(page.locator(".project-panel")).toHaveCount(3);
-    await expect(page.locator(".narrative-section,.hero")).toHaveCount(6);
+    await expect(page.locator(".project-panel")).toHaveCount(4);
+    await expect(page.locator(".narrative-section,.hero")).toHaveCount(7);
     await page.screenshot({ path: `/tmp/ahmad-seo-hero-${width}.png` });
     await page.getByRole("tab", { name: /InsightLoop/ }).click();
     await expect(page.getByRole("tabpanel")).toHaveAttribute("id", "project-panel-insightloop");
@@ -101,3 +102,26 @@ for (const width of [1440, 390]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }
+
+test("every indexable page has its own title, description, share URL and a working share image", async ({ request }) => {
+  const paths = ["/", "/projects", "/projects/opspilot-ai", "/projects/insightloop", "/projects/cloudops-knowledge-assistant", "/projects/n8n-lead-routing"];
+  const titles = new Set<string>(), descriptions = new Set<string>();
+  for (const path of paths) {
+    const html = await (await request.get(path, { headers: { host: SITE_HOST, "user-agent": "Googlebot" } })).text();
+    const decode = (text = "") => text.replaceAll("&amp;", "&").replaceAll("&#x27;", "'");
+    const meta = (key: string) => decode(html.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`))?.[1]);
+    const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1]);
+    titles.add(title); descriptions.add(meta("description"));
+    expect(title.length, path).toBeLessThanOrEqual(60);
+    expect(meta("description").length, path).toBeLessThanOrEqual(155);
+    expect(meta("og:title")).toBe(title);
+    expect(meta("og:url").replace(/\/$/, "")).toBe(`${SITE_URL}${path}`.replace(/\/$/, ""));
+    expect(meta("og:image")).toBe(`${SITE_URL}/og/ahmad-hassan-v1.png`);
+    expect(meta("twitter:card")).toBe("summary_large_image");
+    expect(html).not.toContain('name="keywords"');
+  }
+  expect(titles.size).toBe(paths.length); expect(descriptions.size).toBe(paths.length);
+  const image = await request.get("/og/ahmad-hassan-v1.png");
+  expect(image.status()).toBe(200);
+  expect(image.headers()["content-type"]).toBe("image/png");
+});

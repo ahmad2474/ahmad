@@ -1,5 +1,9 @@
 # Portfolio V2 — Motion system
 
+## December 20: lead workflow form
+
+`createProjectDestinations("leadflow")` draws form → check → CRM → Slack, with rejected leads leaving below the check. The matching SVG fallback is `LeadFlow`, and both read the same node and route constants. Project keys live in `PROJECT_KEYS`.
+
 ## September 23 WebGL startup resilience
 
 The homepage now releases its WebGL context on `pagehide`, reconstructs after a back/forward-cache restore, and makes two bounded recovery attempts after a transient startup or runtime context failure. The static portrait remains visible during recovery. Desktop backing buffers keep the approved 1440px composition at 2x while tapering DPR on wider viewports to a six-million-pixel ceiling; compact viewports use a two-million-pixel ceiling. Existing frame-time quality reduction remains active after startup. Reduced motion still stays static and never retries WebGL.

@@ -3,8 +3,11 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { createPortraitParticles, type PortraitSource } from "./portrait-particles";
 import { createNetworkDestinations } from "./agentic-network";
-import { createAgentDestinations, createInfrastructureDestinations, createProjectDestinations, type ProjectKey } from "./portfolio-forms";
+import { createAgentDestinations, createInfrastructureDestinations, createProjectDestinations, isProjectKey, type ProjectKey } from "./portfolio-forms";
 import { createSceneAtmosphere } from "./scene-atmosphere";
+
+/** 0 keeps the OpsPilot core turning; every other form uses the shared gentle sway. */
+const projectKind = (key: string | undefined) => !key || key === "opspilot" ? 0 : 1;
 
 export interface ParticleController { dispose: () => void; setPaused: (paused: boolean) => void }
 
@@ -251,7 +254,7 @@ export function mountParticles(host: HTMLDivElement, source: PortraitSource, onF
   const projectAttribute = geometry.getAttribute("aCloudOps") as THREE.BufferAttribute;
   projectAttribute.setUsage(THREE.DynamicDrawUsage);
   const uniforms = {
-    uProjectKind: { value: projectChapter.dataset.project === "insightloop" ? 1 : projectChapter.dataset.project === "cloudops" ? 2 : 0 },
+    uProjectKind: { value: projectKind(projectChapter.dataset.project) },
     uOpacity: { value: compact ? .95 : .7 },
     uTime: { value: 0 }, uProgress: { value: 0 }, uScale: { value: 180 }, uDpr: { value: dpr },
     uViewport: { value: new THREE.Vector2(innerWidth, innerHeight) },
@@ -362,7 +365,7 @@ export function mountParticles(host: HTMLDivElement, source: PortraitSource, onF
     if (pendingProject) {
       projectFrom = new Float32Array(projectAttribute.array as Float32Array);
       projectTo = createProjectDestinations(pendingProject, count);
-      uniforms.uProjectKind.value = pendingProject === "insightloop" ? 1 : pendingProject === "cloudops" ? 2 : 0;
+      uniforms.uProjectKind.value = projectKind(pendingProject);
       host.dataset.projectKey = pendingProject; pendingProject = null; projectChangeStart = elapsed;
     }
     if (projectFrom && projectTo) {
@@ -453,7 +456,7 @@ export function mountParticles(host: HTMLDivElement, source: PortraitSource, onF
   };
   const selectProject = (event: Event) => {
     const key: unknown = (event as CustomEvent).detail;
-    if (key !== "opspilot" && key !== "insightloop" && key !== "cloudops") return;
+    if (!isProjectKey(key)) return;
     pendingProject = key; wake();
   };
   const visibility = () => { if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } else wake(); };

@@ -3,13 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InnerShell } from "@/components/inner-shell";
 import { JOURNAL_ARTICLES, getJournalArticle } from "@/lib/journal";
+import { pageMetadata } from "@/lib/site-seo";
 
 export function generateStaticParams() { return JOURNAL_ARTICLES.map(article => ({ slug: article.slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const article = getJournalArticle((await params).slug);
   if (!article) return {};
-  return { title: `${article.title} | Ahmad Hassan`, description: article.summary, alternates: { canonical: `/blog/${article.slug}` } };
+  return pageMetadata({ title: `${article.title} | Ahmad Hassan`, description: article.summary, path: `/blog/${article.slug}` });
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {

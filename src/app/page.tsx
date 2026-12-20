@@ -4,11 +4,13 @@ import { AgenticChapter } from "@/components/agentic-chapter";
 import { AssistantSection } from "@/components/assistant-section";
 import { InfrastructureSection } from "@/components/infrastructure-section";
 import { ProjectsSection } from "@/components/projects-section";
+import { LabHoundsSection } from "@/components/labhounds-section";
 import { ContactSection } from "@/components/contact-section";
 import { CopyrightYear } from "@/components/copyright-year";
 import { MobileNavigation } from "@/components/mobile-navigation";
 import { PageControls } from "@/components/page-controls";
-import { PROFILE_SCHEMA, WEBSITE_SCHEMA } from "@/lib/site-seo";
+import { PROFILE_SCHEMA, WEBSITE_SCHEMA, jsonLd } from "@/lib/site-seo";
+import { LABHOUNDS } from "@/lib/labhounds";
 import { JOURNAL_ARTICLES } from "@/lib/journal";
 import Link from "next/link";
 
@@ -18,7 +20,7 @@ function Arrow() {
 
 export default function Home() {
   return (
-    <><script id="ahmad-website" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_SCHEMA).replace(/</g, "\\u003c") }} /><script id="ahmad-profile" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PROFILE_SCHEMA).replace(/</g, "\\u003c") }} /><AgenticScene /><PageControls /><div className="portfolio" id="identity">
+    <><script id="ahmad-website" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(WEBSITE_SCHEMA) }} /><script id="ahmad-profile" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(PROFILE_SCHEMA) }} /><AgenticScene /><PageControls /><div className="portfolio" id="identity">
       <header className="site-header">
         <a className="wordmark" href="#identity" aria-label="Ahmad Hassan, home">AHMAD HASSAN</a>
         <nav className="desktop-navigation" aria-label="Main navigation">
@@ -42,7 +44,7 @@ export default function Home() {
           <div className="hero-copy">
             <p className="identity-kicker eyebrow">INTELLIGENCE MEETS INFRASTRUCTURE</p>
             <h1 id="hero-title"><span>AHMAD</span><span>HASSAN<span className="name-period">.</span></span></h1>
-            <p className="role">AGENTIC AI DEVELOPER<br /><span className="role-cross">×</span> DEVOPS ENGINEER</p>
+            <p className="role"><span className="hero-founder">FOUNDER, <a href={LABHOUNDS.url}><span>LABHOUNDS</span> <Arrow /></a></span> <span>AI ENGINEER</span> <span>DEVOPS ENGINEER</span></p>
             <p className="hero-headline">I build agents that act.<br />Infrastructure that scales.</p>
             <p className="hero-location">Based in Lahore, Pakistan.</p>
           </div>
@@ -66,7 +68,8 @@ export default function Home() {
         <InfrastructureSection />
         <AgenticChapter />
         <ProjectsSection />
-        <noscript><div className="no-script-projects"><p>Also explore <a href="https://github.com/ahmad2474/insightloop">InsightLoop</a>, a custom agent for guarded BigQuery investigation. <a href="https://github.com/ahmad2474/cloudops-rag">CloudOps Knowledge Assistant</a> is in development; its repository includes hybrid retrieval, search-time permissions and grounded-answer checks.</p></div></noscript>
+        <noscript><div className="no-script-projects"><p>Also explore <a href="https://github.com/ahmad2474/insightloop">InsightLoop</a>, a custom agent for guarded BigQuery investigation. <a href="https://github.com/ahmad2474/cloudops-rag">CloudOps Knowledge Assistant</a> is in development; its repository includes hybrid retrieval, search-time permissions and grounded-answer checks. The <Link href="/projects/n8n-lead-routing">n8n lead workflow</Link> checks website form leads, saves them in HubSpot and alerts Slack.</p></div></noscript>
+        <LabHoundsSection />
         <ContactSection />
       </main>
       <footer className="site-footer">

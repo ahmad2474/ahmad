@@ -1,5 +1,9 @@
 # Portfolio V2 — Design system
 
+## December 20: lab record
+
+The LabHounds section reuses the assistant panel surface for one “lab record”: wordmark, then three linked rows with a title, result and test date. One filled button per section; the others use the secondary style.
+
 Status: creative principles locked; numerical tokens and exact styling proposed.
 
 ## Locked principles

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ProfileAnswer } from "@/lib/portfolio-knowledge";
 
 type Message = { role: "user" | "assistant"; content: string; result?: ProfileAnswer };
-const prompts = ["What does Ahmad build?", "Tell me about OpsPilot AI", "What is CloudOps?"];
+const prompts = ["What does Ahmad build?", "Tell me about OpsPilot AI", "What is LabHounds?"];
 
 export function ProfileChat() {
   const [mode, setMode] = useState<"loading" | "profile" | "ai" | "offline">("loading");

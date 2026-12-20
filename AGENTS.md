@@ -1,5 +1,16 @@
 # Portfolio V2 — Project instructions
 
+## December 20: LabHounds and AI Engineer update, current source of truth
+
+Approved by the user. Where older notes disagree, this section wins.
+
+- Hero roles, one per line: Founder, LabHounds (linked), AI Engineer, DevOps Engineer. **AI Engineer** stays the main job title in schema, page titles and assistant. Lahore stays in the hero line and meta description, not the title.
+- Homepage order is Hero → Ahmad.AI → Infrastructure → Agentic AI → Projects → LabHounds (06) → Contact (07). The LabHounds section lists three published tests from `src/lib/labhounds.ts`: every figure must appear in the linked article, newest first, always three. No traffic or income claims and no copied article text. Use the white LabHounds wordmark, with the portfolio's violet palette.
+- `/projects/n8n-lead-routing` is the fourth project. Facts come from the published LabHounds test and the public template, pinned to `eef3079`. The retry-queue version is not public and must not be described.
+- Page metadata comes from `pageMetadata()` in `src/lib/site-seo.ts`, so each page has its own share URL. The share image is `public/og/ahmad-hassan-v1.png`, made by `node scripts/og-image.mjs` from the real portrait; give it a new version in the file name when it changes.
+- The InsightLoop demo was checked on December 20: the page loads, but a question failed because its BigQuery tables were not found. Do not link it until a question succeeds.
+- Run browser tests without model keys (`GROQ_API_KEY= GEMINI_API_KEY= npm run test:e2e`). They expect profile-reference answers and should not use provider quota.
+
 ## September 22 project source audit
 The three project pages now use pinned revisions of the public OpsPilot AI, InsightLoop and CloudOps RAG repositories. CloudOps source contains architecture code, a 222-document TOTAL manifest (107 public plus 115 synthetic internal) and a 315-question dataset. It is still IN DEVELOPMENT; live provider benchmarks and AWS apply/demo remain pending. This supersedes older planned-only and “222 public + 115 internal” copy in historical notes. Never claim measured results or deployment until evidence exists.
 
@@ -10,7 +21,7 @@ The runtime portrait geometry is the versioned `public/portraits/ahmad-particles
 
 ## Identity and scope
 Latest assistant authorization: the user supplied full résumé text and explicitly requested all skills, years, employers/job dates, project history, education, public contact links and additional WordPress/Digital Marketing/Business Communication skills. These owner-authorized public facts supersede earlier exclusions of employer/years claims. Omit certification IDs and secrets; don't invent metrics, marketing outcomes or current employment/availability. Ahmad.AI is only about Ahmad; unrelated questions receive a friendly scope redirect, also in profile fallback. Publishing through existing GitHub/Vercel remains authorized.
-Ahmad Hassan — Agentic AI Developer × DevOps Engineer.
+Ahmad Hassan — AI Engineer × DevOps Engineer. Founder of LabHounds.
 This repository is the source of truth for Portfolio V2. Current milestone: the user-approved compact six-section portfolio, preserving a single reversible portrait particle system throughout. Ahmad.AI UI/backend with Groq and Gemini is authorized; the user will add server-side keys later. Publishing through the existing GitHub/Vercel connection is authorized.
 
 ## Read before working
@@ -30,7 +41,7 @@ The user's latest explicit direction takes precedence. Preserve useful existing 
 - Sophisticated high-end motion and WebGL should explain the work.
 - Avoid generic AI-template aesthetics, Matrix rain, excessive HUD clutter and generic cyberpunk dashboards.
 - Hero: Ahmad's real likeness as an interactive holographic centerpiece. Identity reference photos are authoritative. Never replace him with a generic generated face. Apply visual treatment to verified likeness; do not invent facial geometry.
-- Narrative: Hero → Ahmad.AI → DevOps/Infrastructure → Agentic AI (including RAG/context) → highlighted Projects → Contact/footer.
+- Narrative: Hero → Ahmad.AI → DevOps/Infrastructure → Agentic AI (including RAG/context) → highlighted Projects → LabHounds → Contact/footer.
 - WordPress is supporting/earlier experience, never the core identity.
 
 ## Engineering direction
